@@ -1,0 +1,25 @@
+Axios is a promise-based HTTP client to make api request in react js and also in node js.
+
+import axios from "axios";
+
+axios.get("https://jsonplaceholder.typicode.com/posts")
+.then((res) => console.log(res.data);
+);
+
+
+//problem without axios 
+-url repeted
+-if base url change then we have to change everywhere
+-hard to maintain
+
+//instance of axios
+
+const instance = axios.create({
+  baseURL: "https://jsonplaceholder.typicode.com",
+  timeout: 1000,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+instance.get("/posts").then((res) => console.log(res.data));
